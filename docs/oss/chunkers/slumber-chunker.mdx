@@ -58,7 +58,7 @@ genie = GeminiGenie("gemini-3-pro-preview")
 chunker = SlumberChunker(
     genie=genie,                        # Genie interface to use
     tokenizer="character",  # Default tokenizer (or use "gpt2", etc.)
-    chunk_size=1024,                    # Maximum chunk size
+    chunk_size=2048,                    # Maximum chunk size
     candidate_size=128,                 # How many tokens Genie looks at for potential splits
     min_characters_per_chunk=24,        # Minimum number of characters per chunk
     verbose=True                        # See the progress bar for the chunking process
@@ -85,14 +85,14 @@ chunker = SlumberChunker(
   estimation.
 </ParamField>
 
-<ParamField path="chunk_size" type="int" default="1024">
+<ParamField path="chunk_size" type="int" default="2048">
   The target maximum number of tokens per chunk. Genie will try to adhere to
   this.
 </ParamField>
 
-<ParamField path="rules" type="RecursiveRules" default="RecursiveRules()">
+<ParamField path="rules" type="Optional[RecursiveRules]" default="None">
   Initial recursive rules used to generate candidate split points before Genie
-  refines them. See
+  refines them. Defaults to `RecursiveRules()` when `None`. See
   [RecursiveChunker](/oss/chunkers/recursive-chunker#additional-information) for
   details.
 </ParamField>

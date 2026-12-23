@@ -31,30 +31,31 @@ from chonkie import NeuralChunker
 
 # Basic initialization with default parameters
 chunker = NeuralChunker(
-    model="mirth/chonky_modernbert_base_1",  # Default model
-    device_map="cpu",                        # Device to run the model on ('cpu', 'cuda', etc.)
-    min_characters_per_chunk=10,             # Minimum characters for a chunk
+    model="mirth/chonky_distilbert_base_uncased_1",  # Default model
+    device_map="auto",                               # Auto-detects best available device ('cpu', 'cuda', 'mps')
+    min_characters_per_chunk=10,                     # Minimum characters for a chunk
 )
 
-# Specify a different model or device
+# Specify a different supported model or device
 chunker = NeuralChunker(
-    model="path/to/your/model",
+    model="mirth/chonky_modernbert_large_1",
     device_map="cuda:0" # Use GPU if available
 )
 ```
 
 ## Parameters
 
-<ParamField path="model" type="str" default="mirth/chonky_modernbert_base_1">
-  The identifier or path to the fine-tuned BERT model used for detecting
-  semantic shifts.
+<ParamField path="model" type="Union[str, Any]" default="mirth/chonky_distilbert_base_uncased_1">
+  Supported model identifier (`"mirth/chonky_distilbert_base_uncased_1"`,
+  `"mirth/chonky_modernbert_base_1"`, or `"mirth/chonky_modernbert_large_1"`) or
+  a pre-loaded `transformers.AutoModelForTokenClassification` instance.
 </ParamField>
 
 <ParamField path="tokenizer" type="Optional[Union[str, Any]]" default="None">
   The tokenizer to use for the chunker
 </ParamField>
 
-<ParamField path="device_map" type="str" default="cpu">
+<ParamField path="device_map" type="str" default="auto">
   The device to run the inference on (e.g., "cpu", "cuda", "mps"). Chonkie will
   try to auto-detect the best available device if not specified.
 </ParamField>
